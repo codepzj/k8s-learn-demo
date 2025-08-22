@@ -1,0 +1,21 @@
+apiVersion: apps/v1 # api版本
+kind: Deployment # 资源类型 Service, Deployment, Pod
+metadata: # 元数据
+  name: webook
+  labels:
+    app: webook
+spec: # 产品规格
+  replicas: 3 # 副本
+  selector: # Pod的选择器
+    matchLabels:
+      app: webook
+  template:
+    metadata:
+      labels:
+        app: webook # 与matchLabels对应的Pod名称对应
+    spec:   # Pod具体内容, 一般是只有一个容器
+      containers:
+        - name: webook # 容器名称
+          image: webook:1.0 # 容器镜像
+          ports:
+            - containerPort: 8080
